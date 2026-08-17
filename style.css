@@ -1,0 +1,1096 @@
+/* =====================================================
+   SPASO — DEVICE SELECTOR
+   FULL CSS
+===================================================== */
+
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #000;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   BACKGROUND VIDEO
+===================================================== */
+
+.video-background {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    background: #000;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   DARK VIDEO OVERLAY
+===================================================== */
+
+.overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.82)
+        );
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   CINEMATIC VIGNETTE
+===================================================== */
+
+.cinematic {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(
+            circle at center,
+
+            rgba(0, 0, 0, 0) 0%,
+
+            rgba(0, 0, 0, 0.10) 35%,
+
+            rgba(0, 0, 0, 0.40) 65%,
+
+            rgba(0, 0, 0, 0.90) 100%
+        );
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.container {
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+    height: 100vh;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    animation:
+        pageFadeIn 1.2s ease forwards;
+}
+
+
+/* =====================================================
+   PAGE ENTRY ANIMATION
+===================================================== */
+
+@keyframes pageFadeIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   SPASO LOGO
+===================================================== */
+
+.logo {
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 8px;
+
+    color: #00ff88;
+
+    margin-bottom: 18px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 5px rgba(0, 255, 136, 0.40),
+
+        0 0 15px rgba(0, 255, 136, 0.30),
+
+        0 0 30px rgba(0, 255, 136, 0.15);
+}
+
+
+/* =====================================================
+   MAIN HEADING
+===================================================== */
+
+h1 {
+    font-size:
+        clamp(
+            40px,
+            6vw,
+            75px
+        );
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    line-height: 1.05;
+
+    margin-bottom: 12px;
+
+    color: #fff;
+
+    text-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.80),
+
+        0 10px 40px rgba(0, 0, 0, 0.70);
+}
+
+
+/* =====================================================
+   SUBTITLE
+===================================================== */
+
+.subtitle {
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.65
+        );
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.5px;
+
+    margin-bottom: 45px;
+
+    max-width: 600px;
+}
+
+
+/* =====================================================
+   DEVICE CARDS CONTAINER
+===================================================== */
+
+.devices {
+    display: flex;
+
+    gap: 22px;
+
+    width:
+        min(
+            600px,
+            100%
+        );
+
+    max-width: 600px;
+}
+
+
+/* =====================================================
+   DEVICE CARD
+===================================================== */
+
+.device {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 190px;
+
+    padding: 30px 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.18
+        );
+
+    border-radius: 18px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.07
+        );
+
+    backdrop-filter:
+        blur(15px);
+
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 10px 40px
+        rgba(
+            0,
+            0,
+            0,
+            0.30
+        );
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+
+        border-color 0.3s ease,
+
+        background 0.3s ease,
+
+        box-shadow 0.3s ease;
+}
+
+
+/* =====================================================
+   CARD LIGHT EFFECT
+===================================================== */
+
+.device::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(
+                255,
+                255,
+                255,
+                0.08
+            ),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 0.6s ease;
+
+    pointer-events: none;
+}
+
+
+.device:hover::before {
+    left: 140%;
+}
+
+
+/* =====================================================
+   DEVICE CARD HOVER
+===================================================== */
+
+.device:hover {
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    border-color:
+        rgba(
+            0,
+            255,
+            136,
+            0.75
+        );
+
+    background:
+        rgba(
+            0,
+            255,
+            136,
+            0.10
+        );
+
+    box-shadow:
+
+        0 15px 50px
+        rgba(
+            0,
+            0,
+            0,
+            0.60
+        ),
+
+        0 0 30px
+        rgba(
+            0,
+            255,
+            136,
+            0.15
+        );
+}
+
+
+/* =====================================================
+   DEVICE ICON
+===================================================== */
+
+.icon {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 48px;
+
+    line-height: 1;
+
+    margin-bottom: 18px;
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(
+                255,
+                255,
+                255,
+                0.20
+            )
+        );
+
+    transition:
+        transform 0.3s ease,
+
+        filter 0.3s ease;
+}
+
+
+.device:hover .icon {
+    transform:
+        scale(1.12)
+        translateY(-3px);
+
+    filter:
+        drop-shadow(
+            0 0 15px
+            rgba(
+                0,
+                255,
+                136,
+                0.45
+            )
+        );
+}
+
+
+/* =====================================================
+   DEVICE TITLE
+===================================================== */
+
+.device h2 {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+    color: #fff;
+}
+
+
+/* =====================================================
+   DEVICE DESCRIPTION
+===================================================== */
+
+.device span {
+    position: relative;
+
+    z-index: 2;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.50
+        );
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    position: absolute;
+
+    z-index: 3;
+
+    bottom: 25px;
+
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.35
+        );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   MOBILE — TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .logo {
+        font-size: 13px;
+
+        letter-spacing: 6px;
+
+        margin-bottom: 14px;
+    }
+
+
+    h1 {
+        font-size:
+            clamp(
+                32px,
+                8vw,
+                50px
+            );
+
+        letter-spacing: 1px;
+    }
+
+
+    .subtitle {
+        font-size: 14px;
+
+        margin-bottom: 35px;
+    }
+
+
+    .devices {
+        width: 90%;
+
+        gap: 16px;
+    }
+
+
+    .device {
+        min-height: 170px;
+
+        padding: 25px 15px;
+    }
+
+
+    .icon {
+        font-size: 42px;
+
+        margin-bottom: 14px;
+    }
+
+
+    .device h2 {
+        font-size: 18px;
+    }
+
+
+    .device span {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE — PHONE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        overflow-y: auto;
+
+        overflow-x: hidden;
+    }
+
+
+    .container {
+        min-height: 100vh;
+
+        height: auto;
+
+        padding:
+            40px 18px 70px;
+    }
+
+
+    .logo {
+        font-size: 12px;
+
+        letter-spacing: 5px;
+
+        margin-bottom: 14px;
+    }
+
+
+    h1 {
+        font-size: 32px;
+
+        line-height: 1.1;
+
+        letter-spacing: 1px;
+
+        margin-bottom: 10px;
+    }
+
+
+    .subtitle {
+        font-size: 13px;
+
+        max-width: 320px;
+
+        margin-bottom: 28px;
+    }
+
+
+    .devices {
+        flex-direction: column;
+
+        width: 100%;
+
+        max-width: 340px;
+
+        gap: 14px;
+    }
+
+
+    .device {
+        width: 100%;
+
+        min-height: 135px;
+
+        padding: 20px;
+    }
+
+
+    .device:hover {
+        transform:
+            translateY(-4px)
+            scale(1.01);
+    }
+
+
+    .icon {
+        font-size: 36px;
+
+        margin-bottom: 10px;
+    }
+
+
+    .device h2 {
+        font-size: 17px;
+
+        margin-bottom: 5px;
+    }
+
+
+    .device span {
+        font-size: 12px;
+    }
+
+
+    .footer {
+        position: fixed;
+
+        bottom: 12px;
+
+        font-size: 9px;
+
+        letter-spacing: 1.5px;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding:
+            30px 15px 60px;
+    }
+
+
+    h1 {
+        font-size: 27px;
+    }
+
+
+    .subtitle {
+        font-size: 12px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .device {
+        min-height: 120px;
+    }
+
+
+    .icon {
+        font-size: 32px;
+    }
+
+
+    .device h2 {
+        font-size: 16px;
+    }
+
+
+    .footer {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCE MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+/* =========================================================
+   SPASO — GAMING LOGO
+========================================================= */
+
+.logo {
+    position: relative;
+
+    display: inline-block;
+
+    /* BIGGER LOGO */
+    font-size: clamp(26px, 3vw, 42px);
+
+    font-family:
+        Arial Black,
+        Arial,
+        sans-serif;
+
+    font-weight: 900;
+
+    letter-spacing: 12px;
+
+    padding-left: 12px;
+
+    margin-bottom: 22px;
+
+    color: #00ff88;
+
+    text-transform: uppercase;
+
+    /* Main neon glow */
+    text-shadow:
+        0 0 4px #00ff88,
+        0 0 10px rgba(0, 255, 136, 0.9),
+        0 0 22px rgba(0, 255, 136, 0.65),
+        0 0 45px rgba(0, 255, 136, 0.25);
+
+    /* Gaming animation */
+    animation:
+        logoGlitch 4s infinite,
+        logoGlow 2.5s ease-in-out infinite alternate;
+
+    user-select: none;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   RGB GLITCH LAYER
+========================================================= */
+
+.logo::before {
+    content: "SPASO";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    color: #00ffff;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateX(-3px);
+
+    text-shadow:
+        3px 0 #00ffff,
+        -3px 0 #00ffff;
+
+    animation:
+        glitchBlue 4s infinite;
+}
+
+
+/* =========================================================
+   RED GLITCH LAYER
+========================================================= */
+
+.logo::after {
+    content: "SPASO";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    color: #ff1744;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateX(3px);
+
+    text-shadow:
+        3px 0 #ff1744,
+        -3px 0 #ff1744;
+
+    animation:
+        glitchRed 4s infinite;
+}
+
+
+/* =========================================================
+   MAIN GLITCH
+========================================================= */
+
+@keyframes logoGlitch {
+
+    0%,
+    88%,
+    100% {
+        transform:
+            translate(0, 0);
+    }
+
+    89% {
+        transform:
+            translate(-2px, 1px);
+    }
+
+    90% {
+        transform:
+            translate(3px, -1px);
+    }
+
+    91% {
+        transform:
+            translate(-1px, 0);
+    }
+
+    92% {
+        transform:
+            translate(2px, 1px);
+    }
+
+    93% {
+        transform:
+            translate(0, 0);
+    }
+}
+
+
+/* =========================================================
+   BLUE RGB SPLIT
+========================================================= */
+
+@keyframes glitchBlue {
+
+    0%,
+    87%,
+    100% {
+        opacity: 0;
+
+        clip-path: inset(0 0 100% 0);
+    }
+
+    88% {
+        opacity: 0.8;
+
+        clip-path:
+            inset(20% 0 60% 0);
+
+        transform:
+            translateX(-5px);
+    }
+
+    89% {
+        opacity: 0.6;
+
+        clip-path:
+            inset(65% 0 15% 0);
+
+        transform:
+            translateX(4px);
+    }
+
+    90% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   RED RGB SPLIT
+========================================================= */
+
+@keyframes glitchRed {
+
+    0%,
+    89%,
+    100% {
+        opacity: 0;
+
+        clip-path: inset(0 0 100% 0);
+    }
+
+    90% {
+        opacity: 0.8;
+
+        clip-path:
+            inset(10% 0 70% 0);
+
+        transform:
+            translateX(5px);
+    }
+
+    91% {
+        opacity: 0.65;
+
+        clip-path:
+            inset(60% 0 20% 0);
+
+        transform:
+            translateX(-4px);
+    }
+
+    92% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   NEON BREATHING
+========================================================= */
+
+@keyframes logoGlow {
+
+    0% {
+        text-shadow:
+            0 0 4px #00ff88,
+            0 0 10px rgba(0, 255, 136, 0.65),
+            0 0 22px rgba(0, 255, 136, 0.35);
+    }
+
+    100% {
+        text-shadow:
+            0 0 5px #00ff88,
+            0 0 15px #00ff88,
+            0 0 30px rgba(0, 255, 136, 0.75),
+            0 0 55px rgba(0, 255, 136, 0.30);
+    }
+}
+.logo-wrap {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+.logo-line {
+    width: 80px;
+    height: 2px;
+
+    margin-top: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00ff88,
+            transparent
+        );
+
+    box-shadow:
+        0 0 10px #00ff88,
+        0 0 20px rgba(0, 255, 136, 0.5);
+
+    animation:
+        linePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes linePulse {
+
+    from {
+        width: 55px;
+        opacity: 0.45;
+    }
+
+    to {
+        width: 100px;
+        opacity: 1;
+    }
+}

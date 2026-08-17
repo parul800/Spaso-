@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPASO | Select Device</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- BACKGROUND VIDEO -->
+
+    <video
+        class="video-background"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto">
+
+        <source src="background.mp4" type="video/mp4">
+
+    </video>
+
+
+    <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+    <!-- OVERLAYS -->
+
+    <div class="overlay"></div>
+    <div class="cinematic"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <div class="logo-wrap">
+    <div class="logo" data-text="SPASO">
+        SPASO
+    </div>
+
+    <div class="logo-line"></div>
+</div>
+
+        <h1>SELECT YOUR DEVICE</h1>
+
+        <p class="subtitle">
+            Choose the experience optimized for your device
+        </p>
+
+
+        <div class="devices">
+
+            <!-- MOBILE -->
+
+            <div
+                class="device"
+                onclick="openMobile()">
+
+                <div class="icon">
+                    📱
+                </div>
+
+                <h2>Mobile</h2>
+
+                <span>
+                    Touch optimized interface
+                </span>
+
+            </div>
+
+
+            <!-- LAPTOP -->
+
+            <div
+                class="device"
+                onclick="openDesktop()">
+
+                <div class="icon">
+                    💻
+                </div>
+
+                <h2>Laptop / PC</h2>
+
+                <span>
+                    Full desktop experience
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        SPASO GAME STUDIO • SYSTEM READY
+    </div>
+
+
+    <script>
+
+    /* =========================
+       BACKGROUND MUSIC
+    ========================= */
+
+    const bgMusic = document.getElementById("bgMusic");
+
+    document.addEventListener("click", () => {
+
+        bgMusic.volume = 0.25;
+
+        bgMusic.play().catch(() => {
+            console.log("Music could not start.");
+        });
+
+    }, { once: true });
+
+
+    /* =========================
+       DEVICE NAVIGATION
+    ========================= */
+
+    function openMobile() {
+        window.location.href = "mobile.html";
+    }
+
+
+    function openDesktop() {
+        window.location.href = "desktop.html";
+    }
+
+</script>
+</body>
+</html>

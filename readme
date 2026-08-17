@@ -1,0 +1,19 @@
+spaso-site/
+├─ index.html
+├─ trailers.html
+├─ downloads.html
+├─ admin.html
+├─ assets/
+│  ├─ css/
+│  │  └─ style.css      (existing + paste new blocks)
+│  ├─ js/
+│  │  ├─ main.js        (site common js: menu, cursor)
+│  │  ├─ trailers.js
+│  │  ├─ downloads.js
+│  │  └─ admin.js       (firebase upload/auth)
+│  ├─ sprites/
+│  │  ├─ monster.png
+│  │  └─ boss.png
+│  └─ games/
+│     └─ (game build folders or links)
+└─ README.md

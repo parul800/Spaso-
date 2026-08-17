@@ -1,0 +1,69 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+
+    background: #050505;
+    color: white;
+
+    font-family: Arial, sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.mobile-app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.mobile-header {
+    width: 100%;
+    padding: 18px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #222;
+}
+
+.mobile-header h1 {
+    font-size: 24px;
+}
+
+.mobile-content {
+    padding: 25px 18px;
+}
+
+.mobile-content h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.mobile-content p {
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #00ff88;
+    color: #000;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}

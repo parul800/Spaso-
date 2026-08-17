@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SPASO Shooter | Wave Mode</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         GAME CANVAS
+    ================================================== -->
+
+    <canvas id="game"></canvas>
+
+
+    <!-- =================================================
+         HUD
+    ================================================== -->
+
+    <div id="hud">
+
+        <div>
+            HEALTH:
+            <span id="hp">100</span>
+        </div>
+
+        <div>
+            AMMO:
+            <span id="ammo">∞</span>
+            <span>(SMG)</span>
+        </div>
+
+        <div>
+            WAVE:
+            <span id="wave">1</span>
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         START SCREEN
+    ================================================== -->
+
+    <div id="startScreen">
+
+        <h1>
+            SPASO SHOOTER
+        </h1>
+
+        <p>
+            MODE: WAVE FIGHT
+        </p>
+
+        <button id="startBtn">
+            START GAME
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         GAME OVER
+    ================================================== -->
+
+    <div id="gameOver">
+
+        <h1>
+            GAME OVER
+        </h1>
+
+        <p id="finalScore">
+            You reached Wave 1 — Score 0
+        </p>
+
+        <button onclick="restartGame()">
+            RESTART
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         GAME SCRIPT
+    ================================================== -->
+
+    <script src="shooter.js"></script>
+
+
+</body>
+
+</html>
